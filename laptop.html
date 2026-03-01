@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <title>የጥገና መመዝገቢያ</title>
+    <style>
+        /* CSS: ዲዛይን እና ውበት */
+        body { font-family: Arial, sans-serif; background-color: #e64d06c4; padding: 20px; }
+        .container { max-width: 700px; margin: auto; background: rgb(248, 246, 246); padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #097ce7; }
+        
+        /* የቅጹ (Form) አቀማመጥ */
+        form { display: flex; flex-direction: column; gap: 15px; margin-bottom: 30px; }
+        label { font-weight: bold; color: #555; }
+        select, input, textarea { padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; }
+        
+        /* ቁልፍ (Button) */
+        button { padding: 12px; background-color: #28a745; color: white; border: none; border-radius: 5px; font-size: 18px; cursor: pointer; }
+        button:hover { background-color: #218838; }
+        
+        /* የሰንጠረዥ (Table) ዲዛይን */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #007bff; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>💻 የልህቀት ዲዛይን እና ቁጥጥር  የኤሌክትሮኒክስ ጥገና ፎርም</h2>
+    
+    <form id="repairForm">
+        <label>የዕቃው ዓይነት:</label>
+        <select id="deviceType" required>
+            <option value="">ምረጥ...</option>
+            <option value="ላፕቶፕ (Laptop)">ላፕቶፕ (Laptop)</option>
+            <option value="ዴስክቶፕ (Desktop)">ዴስክቶፕ (Desktop)</option>
+            <option value="ፕሪንተር (Printer)">ፕሪንተር (Printer)</option>
+            <option value="ፎቶ ኮፒ(photocopie)">ፎቶ ኮፒ(photocopie)</option>
+            <option value="ኢንተርኔት(internet)">ኢንተርኔት(internet)</option>
+        </select>
+
+        <label>የጥገናው ዓይነት:</label>
+        <select id="issueType" required>
+            <option value="">ምረጥ...</option>
+            <option value="ሀርድዌር (Hardware)">ሀርድዌር (Hardware)</option>
+            <option value="ሶፍትዌር (Software)">ሶፍትዌር (Software)</option>
+            <option value="ሁለቱም (Both)">ሁለቱም (Both)</option>
+        </select>
+
+        <label>የችግሩ ማብራሪያ:</label>
+        <textarea id="description" rows="3" placeholder="ችግሩን እዚህ ያብራሩ..." required></textarea>
+
+        <button type="submit">መዝግብ (Submit)</button>
+    </form>
+
+    <h3>የተመዘገቡ ጥገናዎች</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ዕቃ</th>
+                <th>የጥገና ዓይነት</th>
+                <th>ችግሩ</th>
+            </tr>
+        </thead>
+        <tbody id="recordList">
+            </tbody>
+    </table>
+</div>
+
+<script>
+    // 3. ጃቫስክሪፕት (የአፕሊኬሽኑ አንጎል)
+
+    // ቅጹን (Form) እና ሰንጠረዡን (Table Body) በስማቸው (ID) እንይዛለን
+    const form = document.getElementById('repairForm');
+    const recordList = document.getElementById('recordList');
+
+    // ሰውዬው "መዝግብ" የሚለውን በተን ሲነካ (Submit ሲያደርግ) ይህ ይሰራል
+    form.addEventListener('submit', function(event) {
+        
+        // ይህ ኮድ ገጹ (Page) ሪፍሬሽ (Refresh) እንዳያደርግ ያግዳል
+        event.preventDefault();
+
+        // ሀ. የተሞላውን መረጃ ከቅጹ ላይ ሰብስቦ ማምጣት
+        let device = document.getElementById('deviceType').value;
+        let issue = document.getElementById('issueType').value;
+        let desc = document.getElementById('description').value;
+
+        // ለ. አዲስ የሰንጠረዥ መስመር (Table Row) መፍጠር (HTML በ JS ውስጥ መጻፍ)
+        let newRow = `
+            <tr>
+                <td>${device}</td>
+                <td>${issue}</td>
+                <td>${desc}</td>
+            </tr>
+        `;
+
+        // ሐ. የፈጠርነውን አዲስ መስመር ከነባሩ ሰንጠረዥ ስር መጨመር
+        recordList.innerHTML += newRow;
+
+        // መ. ለቀጣዩ ሰው ፎርሙ ባዶ እንዲሆን ማድረግ (ማጽዳት)
+        form.reset();
+    });
+</script>
+
+</body>
+</html>
